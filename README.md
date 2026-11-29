@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="frontend/public/logo-horizontal.svg" alt="TAKO" height="50" />
+  <img src="https://tako.software/logo-horizontal.svg" alt="TAKO" height="50" />
 </p>
 
 # TAKO
