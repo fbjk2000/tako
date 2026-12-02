@@ -130,6 +130,7 @@ Fintery Ltd, Canbury Works, Units 6 and 7, Canbury Business Park, Elm Crescent, 
 - **27 November 2026:** easier use on an iPad and on iPhone Duo displays; "Try the demo" on the sign in page, a throwaway workspace with sample data deleted within 24 hours; ERP stock per product and variant.
 - **28 November 2026:** Deals and Contacts list view with a record beside it and resizable, hideable columns; the iOS app submitted to App Review.
 - **30 November 2026:** the likely camera problem and steps to fix it shown before a meeting; web form answers kept on the contact and the deal, one open follow up task per sender; a file received from outside released for sharing with Allow sharing; sending a file from TAKO for signature, saved as a draft first; events made in the TAKO calendar, and video meetings planned in the calendar or on the Meetings page, written to the organiser's Google Calendar, a video meeting with its join link.
+- **1 December 2026:** each meeting type listed on the Bookings page with its own Copy link button; the host of a planned video meeting changes or cancels it from its calendar entry; the assistant button in chat no longer covers Send; a web form answer routed to a custom field no longer repeated in the contact or deal notes; the hosted sign up refusing basic automated sign ups without adding a step for people.
 
 The full dated record is under [History](#history).
 
@@ -1122,6 +1123,12 @@ For host hardening, backups, health checks, and error monitoring details, see [S
 # History
 
 Dated record of what shipped. Each entry describes what was true on its date; prices, flags and availability are current only in the Overview above (for example, ERP and Chat have been on the price list since 17 November 2026). Issue numbers refer to the private tracker.
+
+### December 2026: what shipped since 1 December
+
+Merged to main and deployed; each item is described in its section above.
+
+- **1 December**: a list of the active meeting types under the booking page link on the Bookings page, each with a Copy link button that copies the link fixed to that type (#1513, #1511); Change and Cancel on the calendar entry of a planned video meeting for its host (#1515, #1510): Change opens the full edit of the Meetings page (title, date, time, length, colleagues, guests, linked records) with times in the calendar's time zone, Cancel asks first and tells those invited, anyone who is not the host sees no edit controls, and the copy in the host's Google calendar follows; the assistant button in chat and in a thread sitting above the message box instead of covering Send (#1517, #1516); a web form answer routed to a custom field no longer also written into the contact or deal notes, so the field's visibility is respected, while it stays in the field and in the form answers (#1514, #1499); the hosted sign up refusing basic automated sign ups without adding a step for people (#1506, #1505).
 
 ### November 2026: what shipped since 23 October
 
