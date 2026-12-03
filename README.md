@@ -34,7 +34,7 @@ This README is published to the public repository from Fintery's private source 
 
 ## Components
 
-Six rows in the table below are components sold on their own (CRM, ERP, Chat, Signing, HR and Geo, as `SELF_SERVE` in `backend/catalogue_core.py` lists them; the Shop will join them once it is on sale). The other rows are capabilities included with them and have no price of their own. Each sold component can be bought once or hosted per seat (see [Pricing](#pricing)).
+Seven rows in the table below are components sold on their own (CRM, ERP, Chat, Signing, HR, Geo and the Shop, as `SELF_SERVE` in `backend/catalogue_core.py` lists them). The other rows are capabilities included with them and have no price of their own. Each sold component can be bought once or hosted per seat (see [Pricing](#pricing)).
 
 | Component | How it is sold | What it does today |
 |-----------|----------------|--------------------|
@@ -45,6 +45,7 @@ Six rows in the table below are components sold on their own (CRM, ERP, Chat, Si
 | **HR** | Sold component. | Employees, documents, onboarding, an org chart and hiring (jobs, candidates and a hiring funnel), behind its own access fence so HR files are not visible to the rest of the workspace. |
 | **Geo** | Sold component. | A map of your people and companies, with offline city lookup from the GeoNames dataset, so no location text leaves your server. |
 | **ERP** | Sold component. Basic invoicing is free and never sold. | A product catalogue with stock per product and variant, quotes, invoices (XRechnung and ZUGFeRD), expenses and DATEV export. |
+| **Shop** | Sold component, on sale only while its switches are on (off by default in the code; on at tako.software since 30 November). | Checkout, payments into the merchant's own provider account, orders, shipping, discounts and legal pages, with public storefront pages for each shop. |
 | **Email** | Included capability, no price of its own. | A native inbox over IMAP and SMTP: shared mailboxes, conversations, search, saved views, follow up detection, and drafts that wait for one tap. |
 | **Campaigns** | Included capability, no price of its own. | Email campaigns with an editor, AI drafting, unsubscribe handling and delivery tracking per recipient, plus campaigns as events, webinars or outbound waves that follow people through stages. |
 | **AI connector (MCP)** | Included capability, no price of its own. | A remote MCP server at `https://tako.software/api/mcp`, signed in with OAuth. It does what the person may do in the app, under their role, in pages of up to 1,000 rows. Deleting and bulk writes are on by default and owners can limit or switch them off. Guide: [tako.software/docs/mcp-connector](https://tako.software/docs/mcp-connector). |
@@ -52,7 +53,7 @@ Six rows in the table below are components sold on their own (CRM, ERP, Chat, Si
 
 Also in the product: Telegram and WhatsApp conversations, phone calls through Twilio, and API keys and webhooks for automation.
 
-**The shop.** A shop component (TAKO Shop) is built: checkout, payments into the merchant's own provider account, orders, shipping, discounts and legal pages. Each shop also has public storefront pages (home, collections, products, About and Contact) with a sitemap, a robots file and a fact file for search engines and AI assistants, and the owner can have the assistant draft catalogue texts and website pages, which are published only by hand. It is **not on sale yet**.
+**The shop.** A shop component (TAKO Shop) is built: checkout, payments into the merchant's own provider account, orders, shipping, discounts and legal pages. Each shop also has public storefront pages (home, collections, products, About and Contact) with a sitemap, a robots file and a fact file for search engines and AI assistants, and the owner can have the assistant draft catalogue texts and website pages, which are published only by hand. It has been **on sale since 30 November**.
 
 ## Pricing
 
@@ -66,6 +67,7 @@ Prices are net of VAT. [tako.software/pricing](https://tako.software/pricing) is
 | Signing | 5,000 EUR | 12 EUR |
 | HR | 2,500 EUR | 8 EUR |
 | Geo | 2,500 EUR | 8 EUR |
+| Shop | 1,500 EUR | 5 EUR |
 
 - **Bought:** unlimited users, source code included, and a 30 day money back guarantee.
 - **Hosted:** plus 99 EUR per month for the instance. Minimum 3 seats, maximum 500. Paying yearly charges 10 months instead of 12. Updates, backups and monitoring are included. Stop any time and take the instance with you.
@@ -74,7 +76,7 @@ Prices are net of VAT. [tako.software/pricing](https://tako.software/pricing) is
 - **Currencies:** EUR and GBP. GBP equals the EUR figure 1 to 1 on every line. The online checkout charges EUR only.
 - **Trial:** 14 days, with every part on sale included. A trial started with "Try TAKO free for 14 days" comes with sample data; a workspace made with "Create an organization" is the same 14 day trial without sample data.
 - **Invoicing** (quotes, invoices, XRechnung, ZUGFeRD, DATEV export) is free and never sold.
-- **Shop:** priced at 1,500 EUR bought or 5 EUR per seat a month hosted in the price list, but not on sale yet.
+- **Shop:** on sale since 30 November.
 - **Signing:** in the price list and sold through the checkout only while its deployment switch (`TAKO_SIGNING_ENABLED`) and its sale flag (`TAKO_SIGNING_ON_SALE`) are both on; both are off by default and fail closed (`backend/signing/licensing.py`). The same holds for the Shop (`TAKO_SHOP_ENABLED`, `TAKO_SHOP_ON_SALE`).
 
 **Services** (sold by mail, EUR; GBP is the same figure):
@@ -236,7 +238,7 @@ Google (sign in, Calendar), Microsoft (Entra ID sign in, Microsoft 365 mailboxes
 
 ## Known limits and open work
 
-- **TAKO Shop** is built (checkout, payments, orders, shipping, discounts, legal pages, public storefront pages) and not on sale: it sells only when `TAKO_SHOP_ENABLED` and `TAKO_SHOP_ON_SALE` are both on, and both default to off.
+- **TAKO Shop** is built (checkout, payments, orders, shipping, discounts, legal pages, public storefront pages) and on sale on tako.software since 30 November: it sells only when `TAKO_SHOP_ENABLED` and `TAKO_SHOP_ON_SALE` are both on, and both default to off on a new server.
 - **Signing** sells only when `TAKO_SIGNING_ENABLED` and `TAKO_SIGNING_ON_SALE` are both on; both default to off in the code. Whether a given deployment has them on is a deployment setting and is not stated here.
 - **iOS app:** submitted to App Review on 28 November 2026 (TAKO 1.0.0, free, 174 territories; from the submit lane log of that day). Not in the App Store yet.
 - **Android app:** built, with an upload path to the Play internal track in CI; whether it is published in Google Play is not stated in the repository and is not claimed here.
@@ -413,7 +415,7 @@ This part is the detailed, feature by feature record that grew with the product.
 TAKO ships with a defense-in-depth posture suitable for production use by European teams handling customer data. Key controls:
 
 - **Email verification**, New accounts must verify via a tokenized link before they can log in; unverified accounts are blocked at login.
-- **Dual-token JWT**, Access tokens expire in 15 minutes (`JWT_ACCESS_EXPIRY_MINUTES`), refresh tokens last 7 days (`JWT_REFRESH_EXPIRY_DAYS`). Refresh is rotated on use; the legacy single-token flow (`JWT_EXPIRY_HOURS`) is still honoured for in-flight sessions during upgrade.
+- **Dual-token JWT**, Access tokens expire in 15 minutes (`JWT_ACCESS_EXPIRY_MINUTES`), refresh tokens last 30 days without use (`JWT_REFRESH_EXPIRY_DAYS`). Refresh is rotated on use; the legacy single-token flow (`JWT_EXPIRY_HOURS`) is still honoured for in-flight sessions during upgrade.
 - **Login rate limiting**, Password and 2FA endpoints throttle per-IP to blunt credential stuffing.
 - **Password reset**, Tokens are single-use with a 1-hour TTL; reset emails never leak whether an account exists.
 - **Stripe webhook hardening**, `/api/webhook/stripe` verifies the `Stripe-Signature` header against `STRIPE_WEBHOOK_SECRET` and de-duplicates events by `event.id` so retries are safe.
@@ -543,7 +545,7 @@ DB_NAME=tako_production
 JWT_SECRET=your_long_random_secret
 JWT_ALGORITHM=HS256
 JWT_ACCESS_EXPIRY_MINUTES=15
-JWT_REFRESH_EXPIRY_DAYS=7
+JWT_REFRESH_EXPIRY_DAYS=30
 JWT_EXPIRY_HOURS=168          # legacy single-token flow; still honoured
 
 # URLs
