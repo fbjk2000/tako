@@ -843,6 +843,8 @@ All endpoints require: `Authorization: Bearer <jwt_token>` unless otherwise note
 | GET | `/api/files/search` | Search by name, description and the text inside files. Params: `q` (2 to 200 characters), `limit` (max 50). Each hit carries `match` and `snippet` |
 | GET | `/api/files/{id}/download` | Download |
 | DELETE | `/api/files/{id}` | Delete (with its versions) |
+| PATCH | `/api/files/{file_id}` | Rename a file and/or change its caption (#1385, #1624): body `{name?, description?}`, at least one; `description: ""` clears the caption, at most 1000 characters; whoever may delete or move the file may do it; 409 when a version upload raced the call |
+| POST | `/api/files/{file_id}/versions` | New version; optional `note` and `description` (the new caption; without it the caption stays) |
 | POST | `/api/files/{id}/versions` | Upload a new version (multipart `file`, optional `note`) |
 | GET | `/api/files/{id}/versions` | The versions, newest first |
 | GET | `/api/files/{id}/versions/{n}/download` | Download one version |
