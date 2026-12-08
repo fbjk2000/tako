@@ -1180,7 +1180,7 @@ Merged to main and deployed; each item is described in its section above.
 - **Scout**: market changes that touch a live deal become tasks on that deal (#682).
 - **Signing on sale**, with templates, reminders and signing from a deal or a quote (#683).
 - **Telegram** as a customer channel (#674).
-- **The installable app** with phone notifications (#687); the store apps are built (#699) and wait for the store accounts.
+- **The installable app** with phone notifications (#687); the store apps are built (#699): the iPhone and iPad app is in the App Store since 1 December; the Android app is built and not yet in Google Play.
 - **Delete my account** in Settings (#702).
 - **Workspace switching** (#671) and **company domain control** (#681).
 - **Pricing in EUR and GBP** from one price list (#712), and **updates come with maintenance** from day one (#714).
