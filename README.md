@@ -4,9 +4,13 @@
 
 # TAKO
 
-**The CRM for European sales teams. Your data stays yours, you can run it on your own server or hosted, and your AI assistant can work in it.**
+**TAKO is a self-hosted, unified business suite that replaces most of the subscription software a company pays for today.** CRM, email, calendar, team chat, video meetings, e-signature, invoicing and ERP, HR, maps and a web shop run in one product, on your server, under your control.
 
-TAKO is built by Fintery Ltd. It is a CRM with the tools a sales team needs around it (calendar, chat, video meetings, signing, HR, maps, ERP, email and campaigns) in one product, in one login, on one set of records.
+**You buy it once and get the source code.** Install it, run it, and change any function, process, workflow or part of the architecture to fit how your company works. No per-seat fees and no vendor deciding what you may customise. Your data stays on the server you chose and leaves it only through services you connect yourself, such as an AI model or a mail provider.
+
+**For business owners:** replace a stack of monthly SaaS bills with one system you own, with unlimited users and your data in your own hands.
+
+**For IT partners:** give your clients an alternative to US subscription platforms. Deploy it on their infrastructure or yours, adapt it to their processes, and keep the customer relationship. See [Partners](https://tako.software/partners).
 
 [tako.software](https://tako.software) | [Pricing](https://tako.software/pricing) | [Status](https://tako.software/status) | [Self hosting guide](https://tako.software/docs/self-hosting) | [AI connector guide](https://tako.software/docs/mcp-connector) | [Partners](https://tako.software/partners) | [Privacy](https://tako.software/privacy)
 
