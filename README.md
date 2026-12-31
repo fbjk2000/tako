@@ -112,11 +112,11 @@ Write to support@tako.software, or use the support form inside TAKO. Privacy que
 TAKO Partner Share pays partners a percentage of everything their customers pay, for as long as the customers stay. Rates come from `backend/catalogue_core.py`:
 
 - **15 percent** Referral Partner.
-- **20 percent** certified Agency Partner, or Referral Gold.
+- **20 percent** Agency Partner, or Referral Gold.
 - **25 percent** Agency Gold.
 - Gold means five distinct paying customers inside twelve months, held for twelve months once reached.
 - The rate applies to bought licences (never below 500 EUR per order), hosted invoices, maintenance renewals and components a customer adds within 24 months of their first payment.
-- Certified agencies also earn 750 EUR per onboarding and keep 100 percent of their own services.
+- Agencies also earn 750 EUR once per customer they onboard and keep 100 percent of their own services.
 - Commissions on bought licences clear after the 30 day money back window; payouts run on the 1st and 15th for balances of 100 EUR or more.
 
 Details and the application: [tako.software/partners](https://tako.software/partners).
